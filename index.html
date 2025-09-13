@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Amma 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(to bottom, #ffecd2, #fcb69f);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #fff;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px 6px #e67e22;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Cake */
+    .cake {
+      position: relative;
+      width: 200px;
+      height: 120px;
+      background: #ff6f61;
+      border-radius: 0 0 100px 100px;
+      box-shadow: inset 0 -15px 0 #e67e22;
+    }
+
+    .frosting {
+      position: absolute;
+      top: -30px;
+      width: 200px;
+      height: 40px;
+      background: #fff;
+      border-radius: 100px 100px 0 0;
+      box-shadow: inset 0 -10px 0 #f7c59f;
+    }
+
+    /* Candle */
+    .candle {
+      position: absolute;
+      top: -80px;
+      left: 90px;
+      width: 20px;
+      height: 60px;
+      background: #fff;
+      border-radius: 5px;
+      box-shadow: 0px 0px 5px #aaa;
+    }
+
+    .flame {
+      position: absolute;
+      top: -25px;
+      left: 3px;
+      width: 14px;
+      height: 20px;
+      background: radial-gradient(circle, #ffdd00 40%, #ff6f00 70%);
+      border-radius: 50%;
+      animation: flicker 0.3s infinite alternate;
+      box-shadow: 0 0 20px #ffdd00;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+      100% { transform: scale(1.2) rotate(3deg); opacity: 1; }
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      border-radius: 50%;
+      animation: float 8s linear infinite;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -25px;
+      left: 28px;
+      width: 2px;
+      height: 25px;
+      background: #444;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-110vh) rotate(10deg); }
+    }
+
+    /* Button */
+    button {
+      margin-top: 40px;
+      padding: 14px 28px;
+      background: linear-gradient(45deg, #ff6f61, #d35400);
+      border: none;
+      color: white;
+      font-size: 1.3rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(255, 99, 71, 0.7);
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: linear-gradient(45deg, #e67e22, #ff6f61);
+      box-shadow: 0 0 25px rgba(255, 165, 0, 0.9);
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Happy Birthday Amma 🎉</h1>
+
+  <div class="cake">
+    <div class="frosting"></div>
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+  </div>
+
+  <button onclick="location.href='celebration.html'">Celebrate 🎁</button>
+
+  <!-- Balloons -->
+  <script>
+    function randomColor() {
+      const colors = [
+        "linear-gradient(to top, #ff7e5f, #feb47b)",
+        "linear-gradient(to top, #6a11cb, #2575fc)",
+        "linear-gradient(to top, #ff4e50, #f9d423)",
+        "linear-gradient(to top, #00c6ff, #0072ff)",
+        "linear-gradient(to top, #f7971e, #ffd200)",
+        "linear-gradient(to top, #00b09b, #96c93d)"
+      ];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    for (let i = 0; i < 20; i++) {
+      let balloon = document.createElement("div");
+      balloon.className = "balloon";
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.background = randomColor();
+      balloon.style.animationDuration = (6 + Math.random() * 4) + "s";
+      balloon.style.transform = "scale(" + (0.8 + Math.random() * 0.5) + ")";
+      document.body.appendChild(balloon);
+    }
+  </script>
+</body>
+</html>
